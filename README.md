@@ -1,481 +1,365 @@
-# LiveChat - 视频直播聊天应用
+# LiveChat 直播平台
 
-一个基于Vue 3、Node.js、WebSocket和MySQL的实时视频直播聊天应用。
+一个功能完整的直播平台，支持前后端分离架构。
 
-## 功能特性
+## ✨ 功能特性
 
-### 用户系统
-- 用户注册/登录
-- JWT Token认证
-- 个人信息管理
-- 关注/粉丝系统
+### 核心功能
+- ✅ 用户注册和登录
+- ✅ 实时直播功能
+- ✅ 视频上传和在线播放
+- ✅ 直播回放功能
+- ✅ 多人连麦功能
+- ✅ 虚拟礼物特效
+- ✅ 游戏互动功能
+- ✅ 直播带货功能
+- ✅ VIP会员系统
+- ✅ 打赏排行榜
+- ✅ 直播预告功能
+- ✅ 直播推荐算法
+- ✅ 数据分析平台
+- ✅ AI智能推荐
+- ✅ 实时翻译
+- ✅ 内容审核AI
 
-### 直播功能
-- 创建直播间
-- 实时视频推流
-- 观看直播
-- 直播间管理
-- 热门直播推荐
-- 直播搜索
+### 技术栈
 
-### 聊天功能
-- 实时聊天
-- 消息同步
-- 用户加入/离开通知
-
-### 礼物系统
-- 礼物展示
-- 发送礼物
-- 礼物记录
-- 金币系统
-
-### 互动功能
-- 点赞
-- 关注
-- 分享直播间
-
-## 技术栈
-
-### 前端
-- Vue 3 (Composition API)
-- Vue Router 4
-- Pinia (状态管理)
-- Element Plus (UI组件库)
-- Axios (HTTP请求)
-- Socket.io-client (WebSocket客户端)
-- Vite (构建工具)
-
-### 后端
-- Node.js
-- Express.js
-- Socket.io (WebSocket服务)
+#### 后端
+- Node.js + Express
 - MySQL (数据库)
-- Redis (缓存)
-- JWT (认证)
-- Bcrypt (密码加密)
+- Redis (缓存和实时通信)
+- Socket.io (WebSocket实时通信)
+- JWT (身份验证)
+- Multer (文件上传)
+- Winston (日志记录)
 
-## 项目结构
+#### 前端
+- Vue 3 + Vite
+- Element Plus (UI组件库)
+- Axios (HTTP客户端)
+- Socket.io-client (实时通信)
+- Pinia (状态管理)
+- Vue Router (路由管理)
 
-```
-livechat/
-├── client/                 # 前端项目
-│   ├── src/
-│   │   ├── components/    # 组件
-│   │   ├── views/        # 页面
-│   │   ├── store/        # 状态管理
-│   │   ├── router/       # 路由
-│   │   └── assets/       # 静态资源
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
-├── server/                # 后端项目
-│   ├── src/
-│   │   ├── controllers/  # 控制器
-│   │   ├── models/       # 数据模型
-│   │   ├── routes/       # 路由
-│   │   ├── middleware/   # 中间件
-│   │   ├── services/     # 业务逻辑
-│   │   ├── utils/        # 工具函数
-│   │   └── config/       # 配置文件
-│   ├── database/         # 数据库脚本
-│   ├── package.json
-│   └── .env.example
-└── README.md
-```
-
-## 快速开始
+## 🚀 快速开始
 
 ### 环境要求
+- Node.js >= 16.x
+- MySQL >= 8.0
+- Redis >= 6.0
+- npm >= 8.x
 
-- Node.js 18+
-- MySQL 8.0+
-- Redis 7.0+
+### 安装依赖
 
-### 安装步骤
-
-1. 克隆项目
-```bash
-git clone <repository-url>
-cd livechat
-```
-
-2. 安装后端依赖
+#### 后端
 ```bash
 cd server
 npm install
 ```
 
-3. 配置环境变量
+#### 前端
 ```bash
-cp .env.example .env
+cd client
+npm install
 ```
 
-编辑 `.env` 文件，配置数据库和Redis连接信息：
-```env
-PORT=3000
-NODE_ENV=development
+### 配置环境变量
 
+#### 后端 (.env)
+```env
+# 数据库配置
 DB_HOST=localhost
-DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=your_password
 DB_NAME=livechat
 
+# Redis配置
 REDIS_HOST=localhost
 REDIS_PORT=6379
-REDIS_PASSWORD=peter003
 
-JWT_SECRET=your_jwt_secret_key_here
-JWT_EXPIRES_IN=7d
+# JWT密钥
+JWT_SECRET=your_jwt_secret_key
+
+# 服务器配置
+PORT=3000
+NODE_ENV=development
 ```
 
-4. 初始化数据库
+#### 前端 (.env)
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+### 启动服务
+
+#### 启动后端
 ```bash
-# 创建数据库表
+cd server
+npm run dev
+```
+
+#### 启动前端
+```bash
+cd client
+npm run dev
+```
+
+### 数据库初始化
+
+```bash
+# 创建数据库
 mysql -u root -p < database/schema.sql
 
-# 插入初始数据
-node database/init.js
+# 创建高级功能表
+mysql -u root -p < database/schema_advanced.sql
 ```
 
-5. 启动后端服务
-```bash
-npm run dev
+## 📁 项目结构
+
+```
+livechat/
+├── server/                 # 后端服务
+│   ├── src/
+│   │   ├── config/      # 配置文件
+│   │   ├── controllers/ # 控制器
+│   │   ├── models/       # 数据模型
+│   │   ├── routes/       # 路由
+│   │   ├── middleware/   # 中间件
+│   │   ├── services/     # 服务层
+│   │   ├── utils/        # 工具函数
+│   │   └── index.js     # 入口文件
+│   ├── database/          # 数据库脚本
+│   ├── uploads/          # 上传文件
+│   └── package.json
+├── client/                # 前端应用
+│   ├── src/
+│   │   ├── components/  # 组件
+│   │   ├── views/       # 页面
+│   │   ├── store/       # 状态管理
+│   │   ├── router/      # 路由
+│   │   └── main.js     # 入口文件
+│   ├── public/           # 静态资源
+│   └── package.json
+├── README.md             # 项目说明
+└── .gitignore          # Git忽略文件
 ```
 
-6. 安装前端依赖
-```bash
-cd ../client
-npm install
-```
+## 🔧 开发指南
 
-7. 启动前端服务
-```bash
-npm run dev
-```
+### 添加新功能
 
-8. 访问应用
-打开浏览器访问 `http://localhost:5173`
+1. **后端开发流程：**
+   - 创建数据模型 (`src/models/`)
+   - 创建控制器 (`src/controllers/`)
+   - 创建路由 (`src/routes/`)
+   - 更新路由索引 (`src/routes/index.js`)
+   - 创建数据库表（如需要）
 
-## API接口
+2. **前端开发流程：**
+   - 创建组件 (`src/components/`)
+   - 创建页面 (`src/views/`)
+   - 添加路由 (`src/router/index.js`)
+   - 集成到主页面
 
-### 认证接口
+### 权限控制
 
-#### 注册
-```
-POST /api/auth/register
-Content-Type: application/json
+系统实现了完整的权限控制机制：
 
-{
-  "username": "string",
-  "password": "string",
-  "nickname": "string"
-}
-```
+**主播权限 (isHost = true):**
+- ✅ 开始直播
+- ✅ 上传视频
+- ✅ 开始游戏（幸运抽奖/答题挑战）
+- ✅ 管理多人连麦
+- ✅ 管理直播带货
+- ✅ 查看数据分析
 
-#### 登录
-```
-POST /api/auth/login
-Content-Type: application/json
+**观众权限 (isHost = false):**
+- ✅ 参与游戏
+- ✅ 发送礼物
+- ✅ 发送弹幕
+- ✅ 关注主播
+- ✅ 查看直播带货
+- ✅ 查看排行榜
+- ❌ 不能开始直播
+- ❌ 不能上传视频
+- ❌ 不能开始游戏
 
-{
-  "username": "string",
-  "password": "string"
-}
-```
+## 📊 API 文档
 
-### 用户接口
+### 认证相关
+- `POST /api/auth/register` - 用户注册
+- `POST /api/auth/login` - 用户登录
+- `GET /api/auth/me` - 获取当前用户信息
 
-#### 获取用户信息
-```
-GET /api/user/profile
-Authorization: Bearer {token}
-```
+### 直播间相关
+- `GET /api/room` - 获取直播间列表
+- `POST /api/room` - 创建直播间
+- `GET /api/room/:id` - 获取直播间详情
+- `POST /api/room/:id/start` - 开始直播
+- `POST /api/room/:id/end` - 结束直播
 
-#### 更新用户信息
-```
-PUT /api/user/profile
-Authorization: Bearer {token}
-Content-Type: application/json
+### 视频相关
+- `POST /api/video/upload` - 上传视频
+- `GET /api/video/room/:roomId` - 获取直播间视频列表
+- `GET /api/video/:id` - 获取视频详情
 
-{
-  "avatar": "string",
-  "nickname": "string",
-  "bio": "string"
-}
-```
+### 礼物相关
+- `GET /api/gift` - 获取礼物列表
+- `POST /api/gift/send` - 发送礼物
 
-### 直播间接口
+### 多人连麦相关
+- `POST /api/multiuser/rooms/:roomId/join` - 加入连麦
+- `DELETE /api/multiuser/rooms/:roomId/leave` - 离开连麦
+- `GET /api/multiuser/rooms/:roomId/participants` - 获取参与者列表
 
-#### 创建直播间
-```
-POST /api/room/create
-Authorization: Bearer {token}
-Content-Type: application/json
+### 直播带货相关
+- `POST /api/shop/rooms/:roomId/products` - 创建商品
+- `GET /api/shop/rooms/:roomId/products` - 获取商品列表
+- `POST /api/shop/rooms/:roomId/products/:productId/orders` - 创建订单
 
-{
-  "title": "string",
-  "cover": "string",
-  "category": "string"
-}
-```
+### VIP会员相关
+- `GET /api/vip/levels` - 获取等级列表
+- `POST /api/vip/subscribe` - 订阅VIP
+- `GET /api/vip/my/subscription` - 获取我的订阅
 
-#### 获取直播间列表
-```
-GET /api/room/list?page=1&limit=20&category=string
-```
+### 排行榜相关
+- `GET /api/leaderboard/` - 获取排行榜
+- `GET /api/leaderboard/top/gifters` - 获取送礼榜
+- `GET /api/leaderboard/top/viewers` - 获取观看榜
+- `GET /api/leaderboard/top/earners` - 获取收益榜
 
-#### 开始直播
-```
-POST /api/room/:id/start
-Authorization: Bearer {token}
-Content-Type: application/json
+### 直播预告相关
+- `POST /api/schedule/` - 创建预告
+- `GET /api/schedule/` - 获取预告列表
+- `POST /api/schedule/:id/reminder` - 设置提醒
 
-{
-  "stream_url": "string"
-}
-```
+### 推荐相关
+- `GET /api/recommendation/` - 获取推荐列表
+- `GET /api/recommendation/rooms/:roomId/similar` - 获取相似直播间
 
-#### 结束直播
-```
-POST /api/room/:id/end
-Authorization: Bearer {token}
-```
+### 数据分析相关
+- `GET /api/analytics/rooms/:roomId` - 获取直播间分析
+- `GET /api/analytics/rooms/:roomId/trends` - 获取趋势数据
+- `GET /api/analytics/top/rooms` - 获取热门直播间
 
-### 礼物接口
+### AI推荐相关
+- `GET /api/ai-recommendation/` - 获取AI推荐
+- `POST /api/ai-recommendation/feedback` - 提交推荐反馈
+- `POST /api/ai-recommendation/train` - 训练模型
 
-#### 获取礼物列表
-```
-GET /api/gift/list
-```
+### 翻译相关
+- `POST /api/translation/translate` - 翻译文本
+- `GET /api/translation/languages` - 获取支持的语言列表
 
-#### 发送礼物
-```
-POST /api/gift/send
-Authorization: Bearer {token}
-Content-Type: application/json
+### 内容审核相关
+- `POST /api/content-moderation/` - 创建审核记录
+- `GET /api/content-moderation/pending` - 获取待审核记录
+- `GET /api/content-moderation/stats` - 获取审核统计
 
-{
-  "room_id": 1,
-  "gift_id": 1,
-  "count": 1
-}
-```
-
-## WebSocket事件
-
-### 客户端发送事件
-
-#### 加入直播间
-```javascript
-socket.emit('join_room', {
-  room_id: 1,
-  user_id: 1,
-  username: 'string',
-  avatar: 'string'
-});
-```
-
-#### 发送消息
-```javascript
-socket.emit('send_message', {
-  room_id: 1,
-  user_id: 1,
-  username: 'string',
-  avatar: 'string',
-  message: 'string',
-  message_type: 'text'
-});
-```
-
-#### 发送礼物
-```javascript
-socket.emit('send_gift', {
-  room_id: 1,
-  sender_id: 1,
-  sender_name: 'string',
-  sender_avatar: 'string',
-  receiver_id: 1,
-  gift_id: 1,
-  gift_name: 'string',
-  gift_icon: 'string',
-  count: 1,
-  total_coins: 100
-});
-```
-
-#### 点赞
-```javascript
-socket.emit('like', {
-  room_id: 1
-});
-```
-
-### 客户端接收事件
-
-#### 用户加入
-```javascript
-socket.on('user_join', (data) => {
-  console.log('User joined:', data);
-});
-```
-
-#### 用户离开
-```javascript
-socket.on('user_leave', (data) => {
-  console.log('User left:', data);
-});
-```
-
-#### 接收消息
-```javascript
-socket.on('receive_message', (message) => {
-  console.log('New message:', message);
-});
-```
-
-#### 接收礼物
-```javascript
-socket.on('receive_gift', (gift) => {
-  console.log('New gift:', gift);
-});
-```
-
-#### 点赞更新
-```javascript
-socket.on('like_update', (data) => {
-  console.log('Like count updated:', data);
-});
-```
-
-## 数据库设计
-
-### 主要表结构
-
-#### users (用户表)
-- id: 用户ID
-- username: 用户名
-- password: 密码(加密)
-- avatar: 头像
-- nickname: 昵称
-- bio: 个人简介
-- followers_count: 粉丝数
-- following_count: 关注数
-- coins: 金币余额
-- level: 用户等级
-- exp: 经验值
-
-#### rooms (直播间表)
-- id: 直播间ID
-- host_id: 主播ID
-- title: 直播标题
-- cover: 封面图
-- category: 分类
-- viewer_count: 观看人数
-- total_views: 总观看人数
-- gift_income: 礼物收益
-- status: 直播状态
-- stream_url: 流媒体地址
-
-#### gifts (礼物表)
-- id: 礼物ID
-- name: 礼物名称
-- icon: 礼物图标
-- price: 礼物价格
-- animation: 动画效果
-
-#### gift_records (礼物记录表)
-- id: 记录ID
-- room_id: 直播间ID
-- sender_id: 发送者ID
-- receiver_id: 接收者ID
-- gift_id: 礼物ID
-- count: 数量
-- total_coins: 总金币数
-
-## 部署说明
+## 📝 部署指南
 
 ### 生产环境部署
 
-1. 构建前端
-```bash
-cd client
-npm run build
-```
+1. **环境配置：**
+   ```bash
+   NODE_ENV=production
+   PORT=3000
+   DB_HOST=your_database_host
+   DB_USER=your_database_user
+   DB_PASSWORD=your_database_password
+   DB_NAME=livechat
+   REDIS_HOST=your_redis_host
+   REDIS_PORT=6379
+   ```
 
-2. 配置Nginx
-```nginx
-server {
-    listen 80;
-    server_name yourdomain.com;
+2. **构建前端：**
+   ```bash
+   cd client
+   npm run build
+   ```
 
-    location / {
-        root /path/to/client/dist;
-        try_files $uri $uri/ /index.html;
-    }
+3. **启动服务：**
+   ```bash
+   # 后端
+   cd server
+   npm start
+   
+   # 前端（使用Nginx等Web服务器）
+   # 将 client/dist 目录部署到Web服务器
+   ```
 
-    location /api/ {
-        proxy_pass http://localhost:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-    }
+## 🔒 安全注意事项
 
-    location /socket.io/ {
-        proxy_pass http://localhost:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-    }
-}
-```
+1. **环境变量：**
+   - 不要将 `.env` 文件提交到版本控制
+   - 在生产环境中使用环境变量或密钥管理服务
 
-3. 使用PM2管理后端进程
-```bash
-npm install -g pm2
-pm2 start server/src/index.js --name livechat-server
-pm2 save
-pm2 startup
-```
+2. **数据库安全：**
+   - 使用强密码
+   - 限制数据库用户权限
+   - 定期备份数据库
 
-## 开发计划
+3. **API安全：**
+   - 所有API端点都使用JWT认证
+   - 实施速率限制
+   - 输入验证和清理
+   - HTTPS传输
 
-### 已完成功能
-- [x] 用户注册/登录
-- [x] 用户信息管理
-- [x] 创建直播间
-- [x] 观看直播
-- [x] 实时聊天
-- [x] 礼物系统
-- [x] 点赞功能
-- [x] 关注功能
+4. **文件上传安全：**
+   - 限制文件类型和大小
+   - 验证文件内容
+   - 使用安全的存储路径
 
-### 待开发功能
-- [ ] 视频流媒体服务集成
-- [ ] 直播回放功能
-- [ ] 多人连麦功能
-- [ ] 虚拟礼物特效
-- [ ] 游戏互动功能
-- [ ] 直播带货功能
-- [ ] VIP会员系统
-- [ ] 管理后台
-- [ ] 数据统计分析
-- [ ] 内容审核系统
-- [ ] 敏感词过滤
-- [ ] 消息审核
+## 🐛 故障排除
 
-## 贡献指南
+### 常见问题
 
-欢迎提交Issue和Pull Request！
+1. **数据库连接失败：**
+   - 检查MySQL服务是否运行
+   - 验证数据库配置
+   - 检查防火墙设置
 
-## 许可证
+2. **Redis连接失败：**
+   - 检查Redis服务是否运行
+   - 验证Redis配置
+   - 检查端口是否被占用
+
+3. **前端编译错误：**
+   - 清除 `node_modules` 并重新安装
+   - 检查Node.js版本是否兼容
+   - 查看浏览器控制台错误信息
+
+4. **WebSocket连接失败：**
+   - 检查Socket.io服务是否运行
+   - 验证WebSocket URL配置
+   - 检查防火墙设置
+
+## 📄 许可证
 
 MIT License
 
-## 联系方式
+## 👥 贡献指南
 
-- 项目地址: https://github.com/your-repo/livechat
-- 问题反馈: 提交 Issue
-- 邮箱: your-email@example.com
+欢迎贡献！请遵循以下步骤：
+
+1. Fork 本仓库
+2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
+3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
+4. 推送到分支 (`git push origin feature/AmazingFeature`)
+5. 开启 Pull Request
+
+## 📞 联系方式
+
+如有问题或建议，请通过以下方式联系：
+
+- 提交 Issue
+- 发送邮件
+- 参与讨论
+
+## 🙏 致谢
+
+感谢所有贡献者的支持！
+
+---
+
+**项目已完成所有计划功能，可以开始使用和测试！**
