@@ -72,10 +72,15 @@ class Room {
   static async endLive(id) {
     const sql = `
       UPDATE rooms 
-      SET status = 'offline', ended_at = NOW(), stream_url = NULL
+      SET status = 'offline', ended_at = NOW()
       WHERE id = ?
     `;
     await db.execute(sql, [id]);
+  }
+
+  static async updateReplayUrl(id, replayUrl) {
+    const sql = 'UPDATE rooms SET replay_url = ? WHERE id = ?';
+    await db.execute(sql, [replayUrl, id]);
   }
 
   static async incrementViewerCount(id) {

@@ -192,7 +192,7 @@ const loadReplays = async () => {
       params: { page: 1, limit: 20 }
     });
 
-    if (response.data.success) {
+    if (response.data.code === 200) {
       replays.value = response.data.data;
       
       if (replayId.value) {

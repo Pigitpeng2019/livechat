@@ -299,7 +299,7 @@ const loadRoom = async () => {
       room.value = response.data.data;
       isHost.value = room.value.host_id === userStore.user?.userId;
       isLive.value = room.value.status === 'live';
-      streamUrl.value = room.value.stream_url;
+      streamUrl.value = `http://localhost:3000${room.value.stream_url || room.value.replay_url}`;
       viewerCount.value = room.value.viewer_count;
       
       if (isHost.value) {

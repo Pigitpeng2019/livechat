@@ -9,23 +9,37 @@ class VideoController {
       }
 
       const { roomId } = req.params;
-      const room = await Room.findById(roomId);
+      const currentRoom = await Room.findById(roomId);
 
-      if (!room) {
+      if (!currentRoom) {
         return res.status(404).json({ error: 'Room not found' });
       }
 
       const videoUrl = `/uploads/videos/${req.file.filename}`;
 
       await Room.startLive(roomId, videoUrl);
+      await Room.updateReplayUrl(roomId, videoUrl);
+
+      const LiveReplay = require('../models/LiveReplay');
+
+      await LiveReplay.create({
+        room_id: roomId,
+        host_id: currentRoom.host_id,
+        title: currentRoom.title,
+        cover: currentRoom.cover,
+        video_url: videoUrl,
+        duration: 0,
+        status: 'ready'
+      });
 
       res.json({
-        success: true,
+        code: 200,
         message: 'Video uploaded successfully',
         data: {
           roomId,
           videoUrl,
-          streamUrl: videoUrl
+          streamUrl: videoUrl,
+          replayUrl: videoUrl
         }
       });
     } catch (error) {
@@ -132,7 +146,7 @@ class VideoController {
       }
 
       res.json({
-        success: true,
+        code: 200,
         message: 'Video deleted successfully'
       });
     } catch (error) {

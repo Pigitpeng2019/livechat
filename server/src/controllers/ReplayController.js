@@ -27,7 +27,7 @@ class ReplayController {
       });
 
       res.json({
-        success: true,
+        code: 200,
         message: 'Replay created successfully',
         data: { replayId }
       });
@@ -45,7 +45,8 @@ class ReplayController {
       const replays = await LiveReplay.findByRoomId(roomId, { page, limit });
 
       res.json({
-        success: true,
+        code: 200,
+        message: 'Replays retrieved successfully',
         data: replays
       });
     } catch (error) {
@@ -92,7 +93,7 @@ class ReplayController {
       await LiveReplay.incrementLikeCount(id);
 
       res.json({
-        success: true,
+        code: 200,
         message: 'Liked successfully'
       });
     } catch (error) {
@@ -118,7 +119,7 @@ class ReplayController {
       await LiveReplay.delete(id);
 
       res.json({
-        success: true,
+        code: 200,
         message: 'Replay deleted successfully'
       });
     } catch (error) {

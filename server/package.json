@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
-    "test": "jest"
+    "test": "jest",
+    "socket-test": "node socket_test.js"
   },
   "keywords": [
     "live",
@@ -31,6 +32,7 @@
     "mysql2": "^3.6.0",
     "redis": "^4.7.1",
     "socket.io": "^4.7.2",
+    "socket.io-client": "^4.7.2",
     "winston": "^3.10.0"
   },
   "devDependencies": {

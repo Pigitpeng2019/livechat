@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS rooms (
   gift_income INT DEFAULT 0 COMMENT '礼物收益(金币)',
   status ENUM('live', 'offline', 'banned') DEFAULT 'offline' COMMENT '直播状态',
   stream_url VARCHAR(255) COMMENT '流媒体地址',
+  replay_url VARCHAR(255) COMMENT '回放视频地址',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   started_at TIMESTAMP NULL COMMENT '开始时间',
   ended_at TIMESTAMP NULL COMMENT '结束时间',

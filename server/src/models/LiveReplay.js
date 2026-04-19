@@ -3,11 +3,8 @@ const db = require('../config/database');
 class LiveReplay {
   static async create(replayData) {
     const { room_id, host_id, title, cover, video_url, duration } = replayData;
-    const sql = `
-      INSERT INTO live_replays (room_id, host_id, title, cover, video_url, duration, status)
-      VALUES (?, ?, ?, ?, ?, ?, 'processing')
-    `;
-    const [result] = await db.execute(sql, [room_id, host_id, title, cover, video_url, duration]);
+    const sql = 'INSERT INTO live_replays (room_id, host_id, title, cover, video_url, duration, status) VALUES (?, ?, ?, ?, ?, ?, ?)';
+    const [result] = await db.execute(sql, [room_id, host_id, title, cover, video_url, duration, 'processing']);
     return result.insertId;
   }
 
@@ -20,14 +17,8 @@ class LiveReplay {
   static async findByRoomId(roomId, options = {}) {
     const { page = 1, limit = 20 } = options;
     const offset = (page - 1) * limit;
-    
-    const sql = `
-      SELECT * FROM live_replays 
-      WHERE room_id = ? AND status = 'ready'
-      ORDER BY created_at DESC 
-      LIMIT ? OFFSET ?
-    `;
-    const [rows] = await db.execute(sql, [roomId, parseInt(limit), parseInt(offset)]);
+    const sql = 'SELECT * FROM live_replays WHERE room_id = ? AND status = ? ORDER BY created_at DESC LIMIT ? OFFSET ?';
+    const [rows] = await db.execute(sql, [roomId, 'ready', parseInt(limit), parseInt(offset)]);
     return rows;
   }
 
